@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Alejandro Ortiz">
+  <meta name="email" content="republica-esperanza@proton.me">
+  <meta name="description" content="Repiblik Lespwa — MSR: pou yon Repiblik Demokratik, Popilè ak Revolisyonè." />
+  <title>Repiblik Lespwa — MSR</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --rojo: #C62828;
+      --rojo-oscuro: #8B0000;
+      --rojo-claro: #E53935;
+      --verde: #2E7D32;
+      --verde-claro: #4CAF50;
+      --verde-oscuro: #1B5E20;
+      --negro: #121212;
+      --negro-suave: #181818;
+      --gris: #222222;
+      --gris-claro: #2f2f2f;
+      --gris-claro2: #3b3b3b;
+      --blanco: #F5F5F5;
+      --texto: #eaeaea;
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, rgba(76, 175, 80, 0.12), transparent 35%),
+        linear-gradient(180deg, #111111 0%, #0d0d0d 100%);
+      color: var(--texto);
+      line-height: 1.75;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(30,30,30,0.96), rgba(15,15,15,0.99));
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem 2.5rem;
+      border-bottom: 4px solid var(--rojo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -15%;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(76,175,80,0.18), transparent 55%);
+      filter: blur(30px);
+      z-index: 0;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      right: -10%;
+      bottom: -15%;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(198,40,40,0.16), transparent 50%);
+      filter: blur(30px);
+      z-index: 0;
+    }
+
+    .logo-msr {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .estrella-roja {
+      width: 82px;
+      height: 82px;
+      background-color: var(--rojo);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      box-shadow: 0 0 24px rgba(198, 40, 40, 0.5);
+      border: 4px solid rgba(255,255,255,0.12);
+    }
+
+    .logo-completo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: center;
+    }
+
+    .msr-letters {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+    }
+
+    .msr-letters span {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--rojo-claro);
+      background: rgba(255,255,255,0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.15);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    .letras-msr-texto {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: 0.35em;
+      color: var(--blanco);
+      text-transform: uppercase;
+      text-shadow: 1px 1px 8px rgba(0,0,0,0.42);
+    }
+
+    header h1 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      margin: 0.9rem auto 0.6rem;
+      color: var(--verde-claro);
+      max-width: 780px;
+      text-shadow: 2px 2px 14px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: rgba(245,245,245,0.9);
+      letter-spacing: 0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 0.6rem auto 0;
+      font-size: 1rem;
+      color: rgba(245,245,245,0.92);
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 10px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      margin-top: 1rem;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--verde-claro);
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    section {
+      background: rgba(255,255,255,0.03);
+      margin-bottom: 2rem;
+      padding: 2rem;
+      border-radius: 20px;
+      border-left: 5px solid transparent;
+      border-image: linear-gradient(to bottom, var(--rojo), var(--verde)) 1;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      backdrop-filter: blur(4px);
+    }
+
+    section:hover {
+      transform: translateX(5px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.24);
+      background: rgba(255,255,255,0.05);
+    }
+
+    details {
+      background: rgba(255,255,255,0.05);
+      margin: 1rem 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    summary {
+      padding: 1rem 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: rgba(34, 34, 34, 0.92);
+      color: var(--verde-claro);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    summary:hover {
+      background: rgba(198, 40, 40, 0.95);
+      color: white;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      padding: 1.5rem;
+      border-radius: 16px;
+      border-top: 3px solid var(--rojo);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.16);
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-claro));
+      color: white;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      margin-top: 1rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(198, 40, 40, 0.25);
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+      transform: scale(1.04);
+    }
+
+    .btn-verde {
+      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+      box-shadow: 0 10px 20px rgba(46, 125, 50, 0.25);
+    }
+
+    .btn-verde:hover {
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-claro));
+    }
+
+    nav {
+      background: rgba(20,20,20,0.96);
+      padding: 0.8rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0 1rem;
+    }
+
+    .nav-container a {
+      color: var(--blanco);
+      text-decoration: none;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      font-size: 0.92rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-container a:hover {
+      background: var(--rojo);
+      color: white;
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    /* Main */
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    h2 {
+      color: var(--verde-claro);
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--rojo);
+      display: inline-block;
+    }
+
+    h3 {
+      color: var(--rojo-claro);
+      margin: 1.5rem 0 0.8rem 0;
+      font-size: 1.3rem;
+    }
+
+    h4 {
+      color: var(--verde-claro);
+      margin: 1rem 0;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      margin: 1rem 0 1rem 2rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Details / Acordeones */
+    details {
+      background: var(--gris);
+      margin: 1rem 0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 1rem 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--gris-claro);
+      color: var(--verde-claro);
+      transition: background 0.3s;
+    }
+
+    summary:hover {
+      background: var(--rojo);
+      color: white;
+    }
+
+    details div {
+      padding: 1.5rem;
+      border-top: 1px solid var(--gris-claro);
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .card {
+      background: var(--gris);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border-top: 3px solid var(--rojo);
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-block;
+      background: var(--rojo);
+      color: white;
+      padding: 10px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      margin-top: 1rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+      transform: scale(1.04);
+    }
+
+    .btn-verde {
+      background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+      box-shadow: 0 10px 20px rgba(46, 125, 50, 0.25);
+    }
+
+    .btn-verde:hover {
+      background: linear-gradient(135deg, var(--rojo), var(--rojo-claro));
+    }
+
+    /* Artículo destacado */
+    .featured-article {
+      background: linear-gradient(135deg, var(--gris) 0%, var(--gris-claro) 100%);
+      padding: 2rem;
+      border-radius: 16px;
+      margin: 1.5rem 0;
+    }
+
+    .featured-article h3 {
+      color: var(--verde-claro);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--negro-suave);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-top: 3px solid var(--verde);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .footer-links a {
+      color: var(--verde-claro);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--rojo-claro);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main {
+        padding: 0 1rem;
+      }
+      section {
+        padding: 1.5rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      .estrella-roja {
+        width: 50px;
+        height: 50px;
+      }
+      .msr-letters span {
+        font-size: 0.9rem;
+      }
+    }
+
+    .highlight {
+      background: var(--rojo);
+      color: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      display: inline-block;
+      font-weight: bold;
+    }
+
+    a {
+      color: var(--verde-claro);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--rojo-claro);
+      text-decoration: underline;
+    }
+
+    .contacto-info {
+      background: var(--gris);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-msr">
+    <div class="logo-completo">
+      <div class="estrella-roja"></div>
+      <div class="msr-letters">
+        <span>M</span>
+        <span>S</span>
+        <span>R</span>
+      </div>
+    </div>
+    <div class="letras-msr-texto">REPIBLIK LESPOWA</div>
+  </div>
+  <h1>Mouvman pou Sove Repiblik la</h1>
+  <p class="tagline"><strong>RALLYE NAN GOUA POU YON REPIBLIK DEMOKRATIK, POPILÈ AK REVOLISYONÈ!</strong> Ann bati lespwa, solidarite ak souvrentete nan chak katye, chak vil ak chak kay.</p>
+  <div class="hero-actions">
+    <a href="#contacto" class="btn btn-verde">Rallye kounye a</a>
+    <a href="https://www.paypal.com/donate?business=pablo102158%40gmail.com&no_recurring=0&item_name=Sipòte+Repiblik+Lespwa" target="_blank" rel="noreferrer noopener" class="btn">Fè don kounye a</a>
+    <a href="#principios" class="btn-outline">Li prensip nou yo</a>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-container">
+    <a href="#sobre-nosotros">Sou Nou</a>
+    <a href="#principios">Prensip</a>
+    <a href="#internacional">Entènasyonal</a>
+    <a href="#biblioteca-virtual">Bibliyotèk Vityèl</a>
+  </div>
+</nav>
+
+<main>
+  <!-- SOU NOU -->
+  <section id="sobre-nosotros">
+    <h2>✊ SOU NOU ✊</h2>
+    <p>Mouvman pou Sove Repiblik la (MSR) fèt kòm yon repons a kriz moral, politik ak ekonomik ki toufe pèp nou an. Enspire pa panse Hostos, restoratè yo ak lit popilè XXyèm syèk la, nou pwopoze bati yon Repiblik ki garanti jistis, souvrentete ak diyite imen.</p>
+    
+    <div class="card-grid">
+      <div class="card">
+        <h3>🎯 Kowòdonatè Jeneral</h3>
+        <p><strong>Alejandro Ortiz</strong><br>Pòtpawòl Nasyonal</p>
+      </div>
+      <div class="card">
+        <h3>🚺 Sekretè Òganizasyon</h3>
+        <p><strong>Dolores Ricart</strong><br>Mobilizasyon Popilè</p>
+      </div>
+      <div class="card">
+        <h3>🌍 Relasyon Entènasyonal</h3>
+        <p><strong>Nelson Díaz</strong><br>Solidarite Anti-enperyalis</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEKLARASYON PRENSIP -->
+  <section id="principios">
+    <h2>📜 DEKLARASYON PRENSIP</h2>
+    <p><em>Nan Mouvman pou Sove Repiblik la (MSR)</em></p>
+    <p>Nan moman sa a kote tout bagay sanble bezwen nouvo definisyon, kote aspirasyon ak lespwa sanble inatenjab pou pòv yo —ouvriye ak ouvriyèz, peyizan ak peyizàn, fanm, Dominiken-Ayisyen, jèn—, nou refize sispann reve ak goumen kont inegalite, endividyèlism ak opresyon kapitalaj sovaj la.</p>
+    <p>Nou konstitye tèt nou kòm yon ekspresyon politik, demokratik, revolisyonè, anti-enperyalis, solidè ak entènasyonalis, sou non <strong class="highlight">Mouvman pou Sove Repiblik la (MSR)</strong>.</p>
+    <p>Nou kwè nan libète solidè, jistis sosyal, edikasyon ak sante kòm dwa inivèsèl, otodeterminasyon pèp yo ak defans souvren nan resous natirèl yo.</p>
+  </section>
+
+  <!-- ENTÈNASYONAL -->
+  <section id="internacional">
+    <h2>🌍 ENTÈNASYONAL</h2>
+    <h3>Aktualite ak Kontèks — Alejandro Ortiz</h3>
+
+    <details>
+      <summary>📉 Kòmansman deklenn unipolè a (2014–2016)</summary>
+      <div>
+        <p>Ane 2014 la make yon pwen enfleksyon ak aneksyon Krime pa Larisi. Brexit (2016) ak eleksyon Donald Trump entwodui yon apwòch nasyonalis ki mete an kesyon alyans tradisyonèl Etazini yo.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>📈 Emerjans yon mond miltipolè (2017–2020)</summary>
+      <div>
+        <p>Lachin ranfòse tèt li kòm yon sipèpuisans mondyal ak Inisyativ Belt and Road (BRI). Pandemi COVID-19 la akselere dijitalizasyon epi apwofondi tansyon ant modèl politik yo.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>⚔️ Kriz ak realiyman (2021–2025)</summary>
+      <div>
+        <p>Lagè nan Ikrèn (2022) polarize sistèm entènasyonal la. Lwès enpoze sanksyon sou Larisi, pandan Lachin ak End adòpte pozisyon net.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>💰 Neoliberalism: koz ak konsekans</summary>
+      <div>
+        <p>Neoliberalism pwodui inegalite ekstrèm (1% posede 66% richès mondyal la), prekaryete travay, domaj anviwònmantal ak dèt ekstèn nan peyi an devlopman.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- BIBLIYOTÈK VITYÈL -->
+  <section id="biblioteca-virtual">
+    <h2>📚 BIBLIYOTÈK VITYÈL</h2>
+    <p>Yon koleksyon tèks, dokiman ak resous dijital pou apwofondi panse MSR la, istwa liberasyon an ak dwa moun yo.</p>
+    <div class="card-grid">
+      <div class="card">
+        <h3>📖 Dokiman fondatè</h3>
+        <p>Tèks kle Mouvman pou Sove Repiblik la, demand istorik ak manifest pwogramatik.</p>
+      </div>
+      <div class="card">
+        <h3>🌎 Solidarite entènasyonal</h3>
+        <p>Esè ak etid sou lit anti-enperyalis la, alyans popilè yo ak eksperyans pèp nan rezistans.</p>
+      </div>
+      <div class="card">
+        <h3>✊ Dwa ak sitwayènte</h3>
+        <p>Materyèl sou Deklarasyon Inivèsèl Dwa Moun, jistis sosyal ak defans dwa sivil nan Karayib la.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYASPORA -->
+  <section id="diaspora">
+    <h2>✈️ DYASPORA</h2>
+    <p>Dyaspora dominikèn nan konstitye youn nan fòs ki pi dinamik ak solidè nasyon an. Estime ke plis pase <strong>2.5 milyon Dominiken</strong> ap viv aletranje, sitou nan Etazini, Espay, Pòtoriko, Itali ak Kanada.</p>
+    <p>Remiz fanmi yo depase <strong class="highlight">USD 10,000 milyon an 2023</strong>, sa ki reprezite alantou <strong>9% PIB nasyonal la</strong>.</p>
+    <p>MSR rekonèt dyaspora a kòm yon pati inseparab pèp dominiken an epi defann politik ki pwoteje dwa yo.</p>
+  </section>
+
+  <!-- DWA MOUN -->
+  <section id="derechos-humanos">
+    <h2>⚖️ DWA MOUN</h2>
+    <p>Nou reafime <strong>Deklarasyon Inivèsèl Dwa Moun (ONU, 1948)</strong> kòm yon pye angil etik ak jiridik.</p>
+    <div class="card-grid">
+      <div class="card">🗽 At. 1 — Libète ak egalite</div>
+      <div class="card">🚫 At. 5 — Entèdiksyon tòti</div>
+      <div class="card">💬 At. 19 — Libète ekspresyon</div>
+      <div class="card">🏥 At. 25 — Dwa sante ak lojman</div>
+      <div class="card">📚 At. 26 — Edikasyon gratis</div>
+    </div>
+  </section>
+
+  <!-- TEOLOJI LIBERASYON -->
+  <section id="teologia">
+    <h2>✝️ TEOLOJI LIBERASYON</h2>
+    <p>Teoloji Liberasyon se yon zak lafwa angaje ak pòv yo, ki fèt nan Amerik Latin kòm yon repons kretyen a opresyon estriktirèl.</p>
+
+    <details>
+      <summary>📖 Gustavo Gutiérrez (Perou)</summary>
+      <div><p><em>"Lafwa se pa yon kouri kite mond lan, men yon angajman istorik ak pòv yo."</em></p></div>
+    </details>
+    <details>
+      <summary>🙏 Monseyè Óscar Romero (Salvadò)</summary>
+      <div><p><em>"Si yo touye m, m ap rezirekte nan pèp la."</em> — Matir ak pwofèt.</p></div>
+    </details>
+    <details>
+      <summary>🔫 Camilo Torres Restrepo (Kolonbi)</summary>
+      <div><p><em>"Si Jezi te vivan, li ta geriya."</em> — MSR onore eritaj sa a.</p></div>
+    </details>
+  </section>
+
+  <!-- AKTIVITE -->
+  <section id="actividades">
+    <h2>📅 AKTIVITE RESAN</h2>
+    
+    <div class="featured-article">
+      <h3>📰 Tabak ak Sigar se Dominiken</h3>
+      <p><em>Pa Enjenyè Francisco Matos Mancebo</em></p>
+      <p>Plant tabak la (<em>Nicotiana Tabacum</em>) se orijinè Amerik twopikal, men se nan La Española ewopeyen yo aprann fimen li. Tout bagay kòmanse isit: tabak se dominiken.</p>
+      <a href="#" class="btn btn-verde">Li atik konplè a →</a>
+    </div>
+
+    <details>
+      <summary>🇵 Sispann jenosisid nan Palestinn!</summary>
+      <div>
+        <p>Nou egzije sispann imedyat agresyon yo, leve blokas sou Gaza ak rekonèt Eta palestinyen an. Libète Palestinn inseparab ak lit anti-enperyalis la!</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>🇻🇪 Defans souvrentete popilè nan Venezyela</summary>
+      <div>
+        <p>Nou rejete syèj enperyal kont Revolisyon Bolivaryen an. Men lwen Venezyela!</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="contacto">
+    <h2>✉️ KONTAK</h2>
+    <div class="contacto-info">
+      <p><strong>📍 Santo Domingo, Repiblik Dominikèn</strong></p>
+      <p>📧 <a href="mailto:republica-esperanza@proton.me">republica-esperanza@proton.me</a></p>
+      <p>🌐 <a href="#">Español</a> | <a href="#">English</a> | <a href="#">Kreyòl</a></p>
+      <div class="contact-buttons">
+        <a href="mailto:republica-esperanza@proton.me" class="btn">Ekri kounye a</a>
+        <a href="https://www.paypal.com/donate?business=pablo102158%40gmail.com&no_recurring=0&item_name=Sipòte+Repiblik+Lespwa" target="_blank" rel="noreferrer noopener" class="btn btn-verde">Fè don</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="#sobre-nosotros">Sou Nou</a>
+    <a href="#principios">Prensip</a>
+    <a href="#internacional">Entènasyonal</a>
+    <a href="#diaspora">Dyaspora</a>
+    <a href="#derechos-humanos">Dwa Moun</a>
+    <a href="#teologia">Teyoloji</a>
+  </div>
+  <p><strong>MSR — Repiblik Lespwa</strong></p>
+  <p>Ap bati yon Repiblik Demokratik, Popilè ak Revolisyonè</p>
+  <p>© 2026 Mouvman pou Sove Repiblik la (MSR)</p>
+</footer>
+
+</body>
+</html>
